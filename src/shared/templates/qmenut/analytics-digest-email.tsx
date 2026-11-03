@@ -12,7 +12,7 @@ import {
 import { render } from "@react-email/render";
 import { z } from "zod";
 
-import { emailStyles } from "../ming/styles";
+import { lightEmailPalette, lightEmailStyles as emailStyles } from "../ming/light-styles";
 
 import type { RenderedEmail, TemplateBranding } from "../types";
 import type { CSSProperties } from "react";
@@ -122,7 +122,7 @@ function previousLabel(
 }
 
 const metricRowStyle: CSSProperties = {
-  borderBottom: "1px solid #222222",
+  borderBottom: `1px solid ${lightEmailPalette.border}`,
   padding: "12px 0",
 };
 
@@ -136,10 +136,23 @@ const metricValueStyle: CSSProperties = {
   fontSize: "15px",
 };
 
-const insightStyle = (tone: "attention" | "positive"): CSSProperties => ({
+const insightLabelStyle: CSSProperties = {
+  ...emailStyles.label,
+  margin: "8px 0 4px",
+};
+
+const insightStyle: CSSProperties = {
   ...emailStyles.value,
-  borderLeft: `2px solid ${tone === "positive" ? "#3fb26f" : emailStyles.accentValue.color}`,
-  padding: "8px 0 8px 12px",
+  margin: "0 0 8px",
+};
+
+const insightStatusPixelStyle = (tone: "attention" | "positive"): CSSProperties => ({
+  display: "inline-block",
+  width: 6,
+  height: 6,
+  marginRight: 8,
+  backgroundColor: tone === "positive" ? lightEmailPalette.success : lightEmailPalette.warning,
+  verticalAlign: "middle",
 });
 
 export interface QmenutAnalyticsDigestEmailProps {
@@ -151,8 +164,11 @@ export function QmenutAnalyticsDigestEmail({ branding, data }: QmenutAnalyticsDi
   const periodLabel = `${data.periodStart} → ${data.periodEnd}`;
 
   return (
-    <Html lang="es">
-      <Head />
+    <Html lang="es" className="light">
+      <Head>
+        <meta name="color-scheme" content="light" />
+        <meta name="supported-color-schemes" content="light" />
+      </Head>
       <Preview>Tu resumen quincenal de QMenut</Preview>
       <Body style={emailStyles.body}>
         <Container style={emailStyles.container}>
@@ -179,9 +195,13 @@ export function QmenutAnalyticsDigestEmail({ branding, data }: QmenutAnalyticsDi
                 <Hr style={emailStyles.divider} />
                 <Text style={emailStyles.label}>Lo que vemos</Text>
                 {data.insights.map((insight) => (
-                  <Text key={insight.text} style={insightStyle(insight.tone)}>
-                    {insight.text}
-                  </Text>
+                  <Section key={insight.text}>
+                    <Text style={insightLabelStyle}>
+                      <span aria-hidden="true" style={insightStatusPixelStyle(insight.tone)} />
+                      {insight.tone === "positive" ? "Positivo" : "Revisar"}
+                    </Text>
+                    <Text style={insightStyle}>{insight.text}</Text>
+                  </Section>
                 ))}
               </>
             ) : null}

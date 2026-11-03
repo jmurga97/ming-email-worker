@@ -1,4 +1,5 @@
 import { PolicyError } from "@/shared/errors/policy-error";
+import { reservationLocale } from "@/shared/templates/qmenut/reservation-email";
 
 import type { ProductConfig, RuntimeConfig, SenderProfile } from "@/config/runtime";
 import type { SendEmailRequest } from "@/modules/email/schemas/send-email.schema";
@@ -39,6 +40,22 @@ export function resolveEmailPolicy(
     throw new PolicyError("SENDER_NOT_ALLOWED", "Sender is not allowed");
   }
 
+  if (
+    payload.template === "reservation-booked" ||
+    payload.template === "reservation-reminder" ||
+    payload.template === "reservation-cancelled"
+  ) {
+    const subject =
+      product.subjects.reservations?.[payload.template]?.[reservationLocale(payload.data.locale)];
+    if (!subject) {
+      throw new PolicyError(
+        "RESERVATION_SUBJECT_NOT_CONFIGURED",
+        "Reservation subject is not configured",
+      );
+    }
+    return { from, product, subject, to: payload.to };
+  }
+
   if (payload.template === "otp") {
     return {
       from,
@@ -77,6 +94,18 @@ export function resolveEmailPolicy(
       subject: product.subjects.quoteRequest,
       to: recipient,
     };
+  }
+
+  if (payload.template === "referral-access") {
+    const subject = product.subjects.referralAccess?.[payload.data.purpose];
+    if (!subject) {
+      throw new PolicyError(
+        "REFERRAL_SUBJECT_NOT_CONFIGURED",
+        "Referral subject is not configured",
+      );
+    }
+
+    return { from, product, subject, to: payload.to };
   }
 
   if (payload.template === "user-invite") {

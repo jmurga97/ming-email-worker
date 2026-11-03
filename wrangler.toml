@@ -4,10 +4,14 @@ compatibility_date = "2026-05-03"
 upload_source_maps = true
 workers_dev = false
 
+# Instantly webhooks only (src/index.ts answers 404 to anything else on this host).
+# Secrets: INSTANTLY_WEBHOOK_SECRET, INSTANTLY_API_KEY_QMENUT, INSTANTLY_API_KEY_QMENUT_DEV.
+routes = [{ pattern = "email-hooks.qmenut.app", custom_domain = true }]
+
 [[send_email]]
 name = "SEND_EMAIL"
 remote = true
-allowed_sender_addresses = ["noreply@mail.murga.ing"]
+allowed_sender_addresses = ["noreply@mail.murga.ing", "noreply@info.qmenut.app"]
 
 [observability]
 enabled = true
@@ -15,3 +19,15 @@ enabled = true
 [vars]
 NODE_ENV = "production"
 LOG_LEVEL = "info"
+PUBLIC_HOOKS_HOST = "email-hooks.qmenut.app"
+# Sending mailboxes connected in each Instantly workspace, comma-separated.
+INSTANTLY_ACCOUNTS_QMENUT = ""
+INSTANTLY_ACCOUNTS_QMENUT_DEV = ""
+
+[[queues.producers]]
+binding = "EVENTS_QMENUT"
+queue = "ming-email-events-qmenut"
+
+[[queues.producers]]
+binding = "EVENTS_QMENUT_DEV"
+queue = "ming-email-events-qmenut-dev"

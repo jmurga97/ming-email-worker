@@ -6,6 +6,11 @@ import {
   renderQmenutAnalyticsDigestEmail,
 } from "./qmenut/analytics-digest-email";
 import { renderQmenutOtpEmail } from "./qmenut/otp-email";
+import {
+  referralAccessEmailDataSchema,
+  renderReferralAccessEmail,
+} from "./qmenut/referral-access-email";
+import { reservationEmailDataSchema, renderReservationEmail } from "./qmenut/reservation-email";
 import { renderUserInviteEmail, userInviteEmailDataSchema } from "./qmenut/user-invite-email";
 
 import type { RenderedEmail } from "./types";
@@ -13,6 +18,18 @@ import type { ProductConfig } from "@/config/runtime";
 import type { SendEmailRequest } from "@/modules/email/schemas/send-email.schema";
 
 export const registeredTemplates = {
+  "reservation-booked": {
+    dataSchema: reservationEmailDataSchema,
+    render: renderReservationEmail,
+  },
+  "reservation-reminder": {
+    dataSchema: reservationEmailDataSchema,
+    render: renderReservationEmail,
+  },
+  "reservation-cancelled": {
+    dataSchema: reservationEmailDataSchema,
+    render: renderReservationEmail,
+  },
   "analytics-digest": {
     dataSchema: analyticsDigestEmailDataSchema,
     render: renderQmenutAnalyticsDigestEmail,
@@ -33,6 +50,10 @@ export const registeredTemplates = {
     dataSchema: userInviteEmailDataSchema,
     render: renderUserInviteEmail,
   },
+  "referral-access": {
+    dataSchema: referralAccessEmailDataSchema,
+    render: renderReferralAccessEmail,
+  },
 } as const;
 
 export async function renderRegisteredTemplate(
@@ -41,6 +62,14 @@ export async function renderRegisteredTemplate(
   productId: string,
 ): Promise<RenderedEmail> {
   switch (payload.template) {
+    case "reservation-booked":
+    case "reservation-reminder":
+    case "reservation-cancelled":
+      return renderReservationEmail({
+        branding: product.branding,
+        template: payload.template,
+        data: payload.data,
+      });
     case "otp":
       return (productId === "qmenut" ? renderQmenutOtpEmail : registeredTemplates.otp.render)({
         branding: product.branding,
@@ -71,6 +100,11 @@ export async function renderRegisteredTemplate(
       });
     case "user-invite":
       return renderUserInviteEmail({
+        branding: product.branding,
+        data: payload.data,
+      });
+    case "referral-access":
+      return renderReferralAccessEmail({
         branding: product.branding,
         data: payload.data,
       });

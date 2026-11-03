@@ -55,23 +55,15 @@ const copy = {
   },
 } as const;
 
-const buttonStyle = {
-  backgroundColor: "#d71921",
-  borderRadius: "8px",
-  color: "#ffffff",
-  display: "inline-block",
-  fontSize: "14px",
-  fontWeight: 700,
-  padding: "12px 18px",
-  textDecoration: "none",
-} as const;
-
 export function UserInviteEmail({ branding, data }: UserInviteEmailProps) {
   const content = copy[branding.locale];
 
   return (
-    <Html lang={branding.locale}>
-      <Head />
+    <Html lang={branding.locale} className="light">
+      <Head>
+        <meta name="color-scheme" content="light" />
+        <meta name="supported-color-schemes" content="light" />
+      </Head>
       <Preview>{content.preview}</Preview>
       <Body style={emailStyles.body}>
         <Container style={emailStyles.container}>
@@ -82,7 +74,7 @@ export function UserInviteEmail({ branding, data }: UserInviteEmailProps) {
             <Heading style={emailStyles.heading}>{content.heading}</Heading>
             <Text style={emailStyles.copy}>{content.welcome(data.userName)}</Text>
             <Text style={emailStyles.copy}>{content.invited(data.restaurantName)}</Text>
-            <Button href={data.panelUrl} style={buttonStyle}>
+            <Button href={data.panelUrl} style={emailStyles.button}>
               {content.button}
             </Button>
             <Hr style={emailStyles.divider} />

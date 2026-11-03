@@ -1,7 +1,7 @@
 {
   "senderProfiles": {
     "qmenut-default": {
-      "email": "noreply@mail.murga.ing",
+      "email": "noreply@info.qmenut.app",
       "name": "QMenut"
     },
     "roncalphoto-default": {
@@ -15,13 +15,39 @@
         "name": "QMenut",
         "locale": "es"
       },
-      "allowedTemplates": ["otp", "analytics-digest", "user-invite"],
+      "allowedTemplates": [
+        "otp",
+        "analytics-digest",
+        "user-invite",
+        "reservation-booked",
+        "reservation-reminder",
+        "reservation-cancelled",
+        "referral-access"
+      ],
       "allowedFromProfiles": ["qmenut-default"],
       "subjects": {
         "otp": "Tu codigo de acceso a QMenut",
         "contactForm": "Nuevo contacto desde QMenut",
         "analyticsDigest": "Tu resumen quincenal de QMenut",
-        "userInvite": "Tu acceso al panel de QMenut"
+        "userInvite": "Tu acceso al panel de QMenut",
+        "referralAccess": {
+          "verify": "Confirma tu correo para QMenut Referidos",
+          "access": "Tu enlace de acceso a QMenut Referidos"
+        },
+        "reservations": {
+          "reservation-booked": {
+            "es": "Reserva hecha",
+            "en": "Reservation booked"
+          },
+          "reservation-reminder": {
+            "es": "Recordatorio de tu reserva",
+            "en": "Your reservation reminder"
+          },
+          "reservation-cancelled": {
+            "es": "Reserva cancelada",
+            "en": "Reservation cancelled"
+          }
+        }
       }
     },
     "roncalphoto": {

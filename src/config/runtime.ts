@@ -10,7 +10,18 @@ const templateNameSchema = z.enum([
   "otp",
   "quote-request",
   "user-invite",
+  "reservation-booked",
+  "reservation-reminder",
+  "reservation-cancelled",
+  "referral-access",
 ]);
+
+const reservationSubjectsSchema = z.partialRecord(
+  z.enum(["reservation-booked", "reservation-reminder", "reservation-cancelled"]),
+  z
+    .object({ en: z.string().trim().min(1).max(200), es: z.string().trim().min(1).max(200) })
+    .strict(),
+);
 
 const senderProfileSchema = z
   .object({
@@ -36,6 +47,14 @@ const productSchema = z
         quoteRequest: z.string().trim().min(1).max(200).optional(),
         analyticsDigest: z.string().trim().min(1).max(200).optional(),
         userInvite: z.string().trim().min(1).max(200).optional(),
+        reservations: reservationSubjectsSchema.optional(),
+        referralAccess: z
+          .object({
+            verify: z.string().trim().min(1).max(200),
+            access: z.string().trim().min(1).max(200),
+          })
+          .strict()
+          .optional(),
       })
       .strict(),
     contactRecipient: z.email().trim().optional(),
@@ -43,6 +62,18 @@ const productSchema = z
   })
   .strict()
   .superRefine((product, context) => {
+    for (const template of reservationSubjectsSchema.keyType.options) {
+      if (
+        product.allowedTemplates.includes(template) &&
+        !product.subjects.reservations?.[template]
+      ) {
+        context.addIssue({
+          code: "custom",
+          message: `Subject is required when ${template} is enabled`,
+          path: ["subjects", "reservations", template],
+        });
+      }
+    }
     if (
       product.allowedTemplates.includes("contact-form") &&
       product.contactRecipient === undefined
@@ -82,6 +113,16 @@ const productSchema = z
         code: "custom",
         message: "subjects.analyticsDigest is required when analytics-digest is enabled",
         path: ["subjects", "analyticsDigest"],
+      });
+    }
+    if (
+      product.allowedTemplates.includes("referral-access") &&
+      product.subjects.referralAccess === undefined
+    ) {
+      context.addIssue({
+        code: "custom",
+        message: "subjects.referralAccess is required when referral-access is enabled",
+        path: ["subjects", "referralAccess"],
       });
     }
     if (

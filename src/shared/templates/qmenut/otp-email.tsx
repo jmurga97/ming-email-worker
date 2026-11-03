@@ -54,8 +54,11 @@ export function QmenutOtpEmail({ branding, expiresIn, otp }: QmenutOtpEmailProps
   const content = copy[branding.locale];
 
   return (
-    <Html lang={branding.locale}>
-      <Head />
+    <Html lang={branding.locale} className="light">
+      <Head>
+        <meta name="color-scheme" content="light" />
+        <meta name="supported-color-schemes" content="light" />
+      </Head>
       <Preview>
         {content.preview}: {otp}
       </Preview>

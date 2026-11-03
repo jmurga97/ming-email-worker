@@ -73,8 +73,11 @@ export function ContactFormEmail({
   const content = copy[branding.locale];
 
   return (
-    <Html lang={branding.locale}>
-      <Head />
+    <Html lang={branding.locale} className="light">
+      <Head>
+        <meta name="color-scheme" content="light" />
+        <meta name="supported-color-schemes" content="light" />
+      </Head>
       <Preview>{content.preview}</Preview>
       <Body style={emailStyles.body}>
         <Container style={emailStyles.container}>

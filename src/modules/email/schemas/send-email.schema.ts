@@ -55,6 +55,15 @@ export const userInviteSendRequestSchema = z
   })
   .strict();
 
+export const referralAccessSendRequestSchema = z
+  .object({
+    ...commonRequestFields,
+    template: z.literal("referral-access"),
+    to: z.email().trim(),
+    data: registeredTemplates["referral-access"].dataSchema,
+  })
+  .strict();
+
 export const contactFormSendRequestSchema = z
   .object({
     ...commonRequestFields,
@@ -91,6 +100,33 @@ export const quoteRequestSendRequestSchema = z
     }
   });
 
+export const reservationBookedSendRequestSchema = z
+  .object({
+    ...commonRequestFields,
+    template: z.literal("reservation-booked"),
+    to: z.email().trim(),
+    data: registeredTemplates["reservation-booked"].dataSchema,
+  })
+  .strict();
+
+export const reservationReminderSendRequestSchema = z
+  .object({
+    ...commonRequestFields,
+    template: z.literal("reservation-reminder"),
+    to: z.email().trim(),
+    data: registeredTemplates["reservation-reminder"].dataSchema,
+  })
+  .strict();
+
+export const reservationCancelledSendRequestSchema = z
+  .object({
+    ...commonRequestFields,
+    template: z.literal("reservation-cancelled"),
+    to: z.email().trim(),
+    data: registeredTemplates["reservation-cancelled"].dataSchema,
+  })
+  .strict();
+
 export const sendEmailRequestSchema = z
   .discriminatedUnion("template", [
     otpSendRequestSchema,
@@ -98,6 +134,10 @@ export const sendEmailRequestSchema = z
     contactFormSendRequestSchema,
     quoteRequestSendRequestSchema,
     userInviteSendRequestSchema,
+    referralAccessSendRequestSchema,
+    reservationBookedSendRequestSchema,
+    reservationReminderSendRequestSchema,
+    reservationCancelledSendRequestSchema,
   ])
   .openapi("SendEmailRequest");
 
