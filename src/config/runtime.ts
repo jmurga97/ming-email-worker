@@ -14,6 +14,10 @@ const templateNameSchema = z.enum([
   "reservation-reminder",
   "reservation-cancelled",
   "referral-access",
+  "trial-notice",
+  "trial-welcome",
+  "onboarding-invite",
+  "onboarding-submitted",
 ]);
 
 const reservationSubjectsSchema = z.partialRecord(
@@ -47,6 +51,18 @@ const productSchema = z
         quoteRequest: z.string().trim().min(1).max(200).optional(),
         analyticsDigest: z.string().trim().min(1).max(200).optional(),
         userInvite: z.string().trim().min(1).max(200).optional(),
+        onboardingInvite: z.string().trim().min(1).max(200).optional(),
+        onboardingSubmitted: z.string().trim().min(1).max(200).optional(),
+        trialWelcome: z.string().trim().min(1).max(200).optional(),
+        trialNotice: z
+          .object({
+            "trial-ending": z.string().trim().min(1).max(200),
+            "trial-ended": z.string().trim().min(1).max(200),
+            "plan-ending": z.string().trim().min(1).max(200),
+            "plan-ended": z.string().trim().min(1).max(200),
+          })
+          .strict()
+          .optional(),
         reservations: reservationSubjectsSchema.optional(),
         referralAccess: z
           .object({
@@ -123,6 +139,34 @@ const productSchema = z
         code: "custom",
         message: "subjects.referralAccess is required when referral-access is enabled",
         path: ["subjects", "referralAccess"],
+      });
+    }
+    for (const [template, key] of [
+      ["onboarding-invite", "onboardingInvite"],
+      ["onboarding-submitted", "onboardingSubmitted"],
+    ] as const) {
+      if (product.allowedTemplates.includes(template) && !product.subjects[key])
+        context.addIssue({
+          code: "custom",
+          message: `Subject is required when ${template} is enabled`,
+          path: ["subjects", key],
+        });
+    }
+    if (product.allowedTemplates.includes("trial-welcome") && !product.subjects.trialWelcome) {
+      context.addIssue({
+        code: "custom",
+        message: "subjects.trialWelcome is required when trial-welcome is enabled",
+        path: ["subjects", "trialWelcome"],
+      });
+    }
+    if (
+      product.allowedTemplates.includes("trial-notice") &&
+      product.subjects.trialNotice === undefined
+    ) {
+      context.addIssue({
+        code: "custom",
+        message: "subjects.trialNotice is required when trial-notice is enabled",
+        path: ["subjects", "trialNotice"],
       });
     }
     if (

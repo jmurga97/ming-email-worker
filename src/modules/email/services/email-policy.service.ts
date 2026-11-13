@@ -108,6 +108,37 @@ export function resolveEmailPolicy(
     return { from, product, subject, to: payload.to };
   }
 
+  if (payload.template === "onboarding-invite" || payload.template === "onboarding-submitted") {
+    const subject =
+      payload.template === "onboarding-invite"
+        ? product.subjects.onboardingInvite
+        : product.subjects.onboardingSubmitted;
+    if (!subject)
+      throw new PolicyError("TRIAL_SUBJECT_NOT_CONFIGURED", "Onboarding subject is not configured");
+    return { from, product, subject, to: payload.to };
+  }
+
+  if (payload.template === "trial-welcome") {
+    if (!product.subjects.trialWelcome)
+      throw new PolicyError(
+        "TRIAL_SUBJECT_NOT_CONFIGURED",
+        "Trial welcome subject is not configured",
+      );
+    return { from, product, subject: product.subjects.trialWelcome, to: payload.to };
+  }
+
+  if (payload.template === "trial-notice") {
+    const subject = product.subjects.trialNotice?.[payload.data.kind];
+    if (!subject) {
+      throw new PolicyError(
+        "TRIAL_SUBJECT_NOT_CONFIGURED",
+        "Trial notice subject is not configured",
+      );
+    }
+
+    return { from, product, subject, to: payload.to };
+  }
+
   if (payload.template === "user-invite") {
     if (!product.subjects.userInvite) {
       throw new PolicyError("INVITE_SUBJECT_NOT_CONFIGURED", "Invite subject is not configured");

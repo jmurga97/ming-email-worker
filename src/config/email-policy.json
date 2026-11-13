@@ -22,7 +22,11 @@
         "reservation-booked",
         "reservation-reminder",
         "reservation-cancelled",
-        "referral-access"
+        "referral-access",
+        "trial-notice",
+        "trial-welcome",
+        "onboarding-invite",
+        "onboarding-submitted"
       ],
       "allowedFromProfiles": ["qmenut-default"],
       "subjects": {
@@ -30,6 +34,15 @@
         "contactForm": "Nuevo contacto desde QMenut",
         "analyticsDigest": "Tu resumen quincenal de QMenut",
         "userInvite": "Tu acceso al panel de QMenut",
+        "onboardingInvite": "Completa los datos de tu restaurante",
+        "onboardingSubmitted": "Ficha de alta recibida",
+        "trialWelcome": "Bienvenido a QMenut",
+        "trialNotice": {
+          "trial-ending": "Te quedan 5 días de prueba en QMenut",
+          "trial-ended": "Tu prueba de QMenut ha terminado",
+          "plan-ending": "Tu plan de QMenut vence en 5 días",
+          "plan-ended": "Tu plan de QMenut ha vencido"
+        },
         "referralAccess": {
           "verify": "Confirma tu correo para QMenut Referidos",
           "access": "Tu enlace de acceso a QMenut Referidos"

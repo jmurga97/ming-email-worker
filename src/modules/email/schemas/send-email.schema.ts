@@ -64,6 +64,41 @@ export const referralAccessSendRequestSchema = z
   })
   .strict();
 
+export const onboardingInviteSendRequestSchema = z
+  .object({
+    ...commonRequestFields,
+    template: z.literal("onboarding-invite"),
+    to: z.email().trim(),
+    data: registeredTemplates["onboarding-invite"].dataSchema,
+  })
+  .strict();
+export const onboardingSubmittedSendRequestSchema = z
+  .object({
+    ...commonRequestFields,
+    template: z.literal("onboarding-submitted"),
+    to: z.email().trim(),
+    data: registeredTemplates["onboarding-submitted"].dataSchema,
+  })
+  .strict();
+
+export const trialWelcomeSendRequestSchema = z
+  .object({
+    ...commonRequestFields,
+    template: z.literal("trial-welcome"),
+    to: z.email().trim(),
+    data: registeredTemplates["trial-welcome"].dataSchema,
+  })
+  .strict();
+
+export const trialNoticeSendRequestSchema = z
+  .object({
+    ...commonRequestFields,
+    template: z.literal("trial-notice"),
+    to: z.email().trim(),
+    data: registeredTemplates["trial-notice"].dataSchema,
+  })
+  .strict();
+
 export const contactFormSendRequestSchema = z
   .object({
     ...commonRequestFields,
@@ -135,6 +170,10 @@ export const sendEmailRequestSchema = z
     quoteRequestSendRequestSchema,
     userInviteSendRequestSchema,
     referralAccessSendRequestSchema,
+    trialNoticeSendRequestSchema,
+    trialWelcomeSendRequestSchema,
+    onboardingInviteSendRequestSchema,
+    onboardingSubmittedSendRequestSchema,
     reservationBookedSendRequestSchema,
     reservationReminderSendRequestSchema,
     reservationCancelledSendRequestSchema,

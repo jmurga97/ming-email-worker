@@ -37,7 +37,12 @@ export const analyticsDigestMetricCodeSchema = z.enum([
   "standalone_share",
 ]);
 
-export const analyticsDigestMetricFormatSchema = z.enum(["count", "currency", "percent"]);
+export const analyticsDigestMetricFormatSchema = z.enum([
+  "count",
+  "currency",
+  "multiplier",
+  "percent",
+]);
 
 export const analyticsDigestEmailDataSchema = z
   .object({
@@ -71,14 +76,14 @@ export const analyticsDigestEmailDataSchema = z
   .strict();
 
 const metricLabels: Record<z.infer<typeof analyticsDigestMetricCodeSchema>, string> = {
-  contact_actions: "Acciones de contacto",
-  dish_opens_per_load: "Aperturas de plato por carga",
+  contact_actions: "Contactos",
+  dish_opens_per_load: "Platos vistos por visita",
   estimated_reward_cost: "Coste estimado de premios",
-  loads: "Cargas de la carta",
-  loyalty_visits: "Visitas fidelizadas",
+  loads: "Visitas a la carta",
+  loyalty_visits: "Visitas con sello",
   pwa_installs: "Instalaciones de la app",
   promotion_opens: "Aperturas de promociones",
-  qr_load_share: "Cargas desde enlace QR",
+  qr_load_share: "Desde el QR",
   repeat_visit_rate: "Tasa de repetición",
   rewards_validated: "Premios validados",
   standalone_share: "Uso en app instalada",
@@ -95,6 +100,8 @@ function formatValue(
       return new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(
         value / 100,
       );
+    case "multiplier":
+      return `${new Intl.NumberFormat("es-ES", { maximumFractionDigits: 2 }).format(value)}×`;
     case "percent":
       return `${new Intl.NumberFormat("es-ES", { maximumFractionDigits: 1 }).format(value)}%`;
   }
@@ -238,7 +245,7 @@ QmenutAnalyticsDigestEmail.PreviewProps = {
     ],
     metrics: [
       { code: "loads", format: "count", previousValue: 812, value: 1043 },
-      { code: "dish_opens_per_load", format: "percent", previousValue: 41.2, value: 44.7 },
+      { code: "dish_opens_per_load", format: "multiplier", previousValue: 0.412, value: 0.447 },
       { code: "estimated_reward_cost", format: "currency", previousValue: null, value: 12540 },
     ],
     periodEnd: "2026-08-24",

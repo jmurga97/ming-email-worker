@@ -5,12 +5,15 @@ import {
   analyticsDigestEmailDataSchema,
   renderQmenutAnalyticsDigestEmail,
 } from "./qmenut/analytics-digest-email";
+import { onboardingEmailDataSchema, renderOnboardingEmail } from "./qmenut/onboarding-email";
 import { renderQmenutOtpEmail } from "./qmenut/otp-email";
 import {
   referralAccessEmailDataSchema,
   renderReferralAccessEmail,
 } from "./qmenut/referral-access-email";
 import { reservationEmailDataSchema, renderReservationEmail } from "./qmenut/reservation-email";
+import { renderTrialNoticeEmail, trialNoticeEmailDataSchema } from "./qmenut/trial-notice-email";
+import { renderTrialWelcomeEmail, trialWelcomeEmailDataSchema } from "./qmenut/trial-welcome-email";
 import { renderUserInviteEmail, userInviteEmailDataSchema } from "./qmenut/user-invite-email";
 
 import type { RenderedEmail } from "./types";
@@ -53,6 +56,13 @@ export const registeredTemplates = {
   "referral-access": {
     dataSchema: referralAccessEmailDataSchema,
     render: renderReferralAccessEmail,
+  },
+  "onboarding-invite": { dataSchema: onboardingEmailDataSchema, render: renderOnboardingEmail },
+  "onboarding-submitted": { dataSchema: onboardingEmailDataSchema, render: renderOnboardingEmail },
+  "trial-welcome": { dataSchema: trialWelcomeEmailDataSchema, render: renderTrialWelcomeEmail },
+  "trial-notice": {
+    dataSchema: trialNoticeEmailDataSchema,
+    render: renderTrialNoticeEmail,
   },
 } as const;
 
@@ -105,6 +115,20 @@ export async function renderRegisteredTemplate(
       });
     case "referral-access":
       return renderReferralAccessEmail({
+        branding: product.branding,
+        data: payload.data,
+      });
+    case "onboarding-invite":
+    case "onboarding-submitted":
+      return renderOnboardingEmail({
+        branding: product.branding,
+        data: payload.data,
+        template: payload.template,
+      });
+    case "trial-welcome":
+      return renderTrialWelcomeEmail({ branding: product.branding, data: payload.data });
+    case "trial-notice":
+      return renderTrialNoticeEmail({
         branding: product.branding,
         data: payload.data,
       });
