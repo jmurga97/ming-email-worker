@@ -23,6 +23,8 @@ export const trialWelcomeEmailDataSchema = z
     webUrl: z.url(),
     adminUrl: z.url(),
     countryCode: z.enum(["ESP", "VEN"]),
+    // Still sent by API deploys from before free Basic sign-up; ignored.
+    trialEndsAt: z.number().int().positive().optional(),
   })
   .strict();
 
