@@ -13,7 +13,12 @@ import {
 } from "./qmenut/referral-access-email";
 import { reservationEmailDataSchema, renderReservationEmail } from "./qmenut/reservation-email";
 import { renderTrialNoticeEmail, trialNoticeEmailDataSchema } from "./qmenut/trial-notice-email";
-import { renderTrialWelcomeEmail, trialWelcomeEmailDataSchema } from "./qmenut/trial-welcome-email";
+import {
+  renderSignupAlertEmail,
+  renderTrialWelcomeEmail,
+  signupAlertEmailDataSchema,
+  trialWelcomeEmailDataSchema,
+} from "./qmenut/trial-welcome-email";
 import { renderUserInviteEmail, userInviteEmailDataSchema } from "./qmenut/user-invite-email";
 
 import type { RenderedEmail } from "./types";
@@ -60,6 +65,7 @@ export const registeredTemplates = {
   "onboarding-invite": { dataSchema: onboardingEmailDataSchema, render: renderOnboardingEmail },
   "onboarding-submitted": { dataSchema: onboardingEmailDataSchema, render: renderOnboardingEmail },
   "trial-welcome": { dataSchema: trialWelcomeEmailDataSchema, render: renderTrialWelcomeEmail },
+  "signup-alert": { dataSchema: signupAlertEmailDataSchema, render: renderSignupAlertEmail },
   "trial-notice": {
     dataSchema: trialNoticeEmailDataSchema,
     render: renderTrialNoticeEmail,
@@ -127,6 +133,8 @@ export async function renderRegisteredTemplate(
       });
     case "trial-welcome":
       return renderTrialWelcomeEmail({ branding: product.branding, data: payload.data });
+    case "signup-alert":
+      return renderSignupAlertEmail({ branding: product.branding, data: payload.data });
     case "trial-notice":
       return renderTrialNoticeEmail({
         branding: product.branding,

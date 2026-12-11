@@ -16,6 +16,7 @@ const templateNameSchema = z.enum([
   "referral-access",
   "trial-notice",
   "trial-welcome",
+  "signup-alert",
   "onboarding-invite",
   "onboarding-submitted",
 ]);
@@ -54,6 +55,7 @@ const productSchema = z
         onboardingInvite: z.string().trim().min(1).max(200).optional(),
         onboardingSubmitted: z.string().trim().min(1).max(200).optional(),
         trialWelcome: z.string().trim().min(1).max(200).optional(),
+        signupAlert: z.string().trim().min(1).max(200).optional(),
         trialNotice: z
           .object({
             "trial-ending": z.string().trim().min(1).max(200),
@@ -144,6 +146,7 @@ const productSchema = z
     for (const [template, key] of [
       ["onboarding-invite", "onboardingInvite"],
       ["onboarding-submitted", "onboardingSubmitted"],
+      ["signup-alert", "signupAlert"],
     ] as const) {
       if (product.allowedTemplates.includes(template) && !product.subjects[key])
         context.addIssue({

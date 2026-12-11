@@ -118,6 +118,12 @@ export function resolveEmailPolicy(
     return { from, product, subject, to: payload.to };
   }
 
+  if (payload.template === "signup-alert") {
+    if (!product.subjects.signupAlert)
+      throw new PolicyError("TRIAL_SUBJECT_NOT_CONFIGURED", "Signup alert subject is not configured");
+    return { from, product, subject: product.subjects.signupAlert, to: payload.to };
+  }
+
   if (payload.template === "trial-welcome") {
     if (!product.subjects.trialWelcome)
       throw new PolicyError(

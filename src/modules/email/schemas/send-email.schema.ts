@@ -90,6 +90,15 @@ export const trialWelcomeSendRequestSchema = z
   })
   .strict();
 
+export const signupAlertSendRequestSchema = z
+  .object({
+    ...commonRequestFields,
+    template: z.literal("signup-alert"),
+    to: z.email().trim(),
+    data: registeredTemplates["signup-alert"].dataSchema,
+  })
+  .strict();
+
 export const trialNoticeSendRequestSchema = z
   .object({
     ...commonRequestFields,
@@ -172,6 +181,7 @@ export const sendEmailRequestSchema = z
     referralAccessSendRequestSchema,
     trialNoticeSendRequestSchema,
     trialWelcomeSendRequestSchema,
+    signupAlertSendRequestSchema,
     onboardingInviteSendRequestSchema,
     onboardingSubmittedSendRequestSchema,
     reservationBookedSendRequestSchema,

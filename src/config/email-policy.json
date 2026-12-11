@@ -25,6 +25,7 @@
         "referral-access",
         "trial-notice",
         "trial-welcome",
+        "signup-alert",
         "onboarding-invite",
         "onboarding-submitted"
       ],
@@ -37,6 +38,7 @@
         "onboardingInvite": "Completa los datos de tu restaurante",
         "onboardingSubmitted": "Ficha de alta recibida",
         "trialWelcome": "Bienvenido a QMenut",
+        "signupAlert": "Nueva alta en QMenut",
         "trialNotice": {
           "trial-ending": "Te quedan 5 días de prueba en QMenut",
           "trial-ended": "Tu prueba de QMenut ha terminado",
