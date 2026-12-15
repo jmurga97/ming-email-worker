@@ -5,6 +5,7 @@ import {
   analyticsDigestEmailDataSchema,
   renderQmenutAnalyticsDigestEmail,
 } from "./qmenut/analytics-digest-email";
+import { clubPassEmailDataSchema, renderClubPassEmail } from "./qmenut/club-pass-email";
 import { onboardingEmailDataSchema, renderOnboardingEmail } from "./qmenut/onboarding-email";
 import { renderQmenutOtpEmail } from "./qmenut/otp-email";
 import {
@@ -70,6 +71,7 @@ export const registeredTemplates = {
     dataSchema: trialNoticeEmailDataSchema,
     render: renderTrialNoticeEmail,
   },
+  "club-pass": { dataSchema: clubPassEmailDataSchema, render: renderClubPassEmail },
 } as const;
 
 export async function renderRegisteredTemplate(
@@ -135,6 +137,8 @@ export async function renderRegisteredTemplate(
       return renderTrialWelcomeEmail({ branding: product.branding, data: payload.data });
     case "signup-alert":
       return renderSignupAlertEmail({ branding: product.branding, data: payload.data });
+    case "club-pass":
+      return renderClubPassEmail({ branding: product.branding, data: payload.data });
     case "trial-notice":
       return renderTrialNoticeEmail({
         branding: product.branding,

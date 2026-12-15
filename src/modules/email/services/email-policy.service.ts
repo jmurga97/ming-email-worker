@@ -1,4 +1,5 @@
 import { PolicyError } from "@/shared/errors/policy-error";
+import { clubPassSubject } from "@/shared/templates/qmenut/club-pass-email";
 import { reservationLocale } from "@/shared/templates/qmenut/reservation-email";
 
 import type { ProductConfig, RuntimeConfig, SenderProfile } from "@/config/runtime";
@@ -120,7 +121,10 @@ export function resolveEmailPolicy(
 
   if (payload.template === "signup-alert") {
     if (!product.subjects.signupAlert)
-      throw new PolicyError("TRIAL_SUBJECT_NOT_CONFIGURED", "Signup alert subject is not configured");
+      throw new PolicyError(
+        "TRIAL_SUBJECT_NOT_CONFIGURED",
+        "Signup alert subject is not configured",
+      );
     return { from, product, subject: product.subjects.signupAlert, to: payload.to };
   }
 
@@ -131,6 +135,11 @@ export function resolveEmailPolicy(
         "Trial welcome subject is not configured",
       );
     return { from, product, subject: product.subjects.trialWelcome, to: payload.to };
+  }
+
+  // The subject names the restaurant, so it comes from the template rather than the product config.
+  if (payload.template === "club-pass") {
+    return { from, product, subject: clubPassSubject(payload.data), to: payload.to };
   }
 
   if (payload.template === "trial-notice") {

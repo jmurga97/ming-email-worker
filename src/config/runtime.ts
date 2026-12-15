@@ -15,6 +15,7 @@ const templateNameSchema = z.enum([
   "reservation-cancelled",
   "referral-access",
   "trial-notice",
+  "club-pass",
   "trial-welcome",
   "signup-alert",
   "onboarding-invite",

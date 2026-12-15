@@ -108,6 +108,15 @@ export const trialNoticeSendRequestSchema = z
   })
   .strict();
 
+export const clubPassSendRequestSchema = z
+  .object({
+    ...commonRequestFields,
+    template: z.literal("club-pass"),
+    to: z.email().trim(),
+    data: registeredTemplates["club-pass"].dataSchema,
+  })
+  .strict();
+
 export const contactFormSendRequestSchema = z
   .object({
     ...commonRequestFields,
@@ -180,6 +189,7 @@ export const sendEmailRequestSchema = z
     userInviteSendRequestSchema,
     referralAccessSendRequestSchema,
     trialNoticeSendRequestSchema,
+    clubPassSendRequestSchema,
     trialWelcomeSendRequestSchema,
     signupAlertSendRequestSchema,
     onboardingInviteSendRequestSchema,
