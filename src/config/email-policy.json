@@ -1,71 +1,11 @@
 {
   "senderProfiles": {
-    "qmenut-default": {
-      "email": "noreply@info.qmenut.app",
-      "name": "QMenut"
-    },
     "roncalphoto-default": {
       "email": "noreply@mail.murga.ing",
       "name": "RoncalPhoto"
     }
   },
   "products": {
-    "qmenut": {
-      "branding": {
-        "name": "QMenut",
-        "locale": "es"
-      },
-      "allowedTemplates": [
-        "otp",
-        "analytics-digest",
-        "user-invite",
-        "reservation-booked",
-        "reservation-reminder",
-        "reservation-cancelled",
-        "referral-access",
-        "trial-notice",
-        "club-pass",
-        "trial-welcome",
-        "signup-alert",
-        "onboarding-invite",
-        "onboarding-submitted"
-      ],
-      "allowedFromProfiles": ["qmenut-default"],
-      "subjects": {
-        "otp": "Tu codigo de acceso a QMenut",
-        "contactForm": "Nuevo contacto desde QMenut",
-        "analyticsDigest": "Tu resumen quincenal de QMenut",
-        "userInvite": "Tu acceso al panel de QMenut",
-        "onboardingInvite": "Completa los datos de tu restaurante",
-        "onboardingSubmitted": "Ficha de alta recibida",
-        "trialWelcome": "Bienvenido a QMenut",
-        "signupAlert": "Nueva alta en QMenut",
-        "trialNotice": {
-          "trial-ending": "Te quedan 5 días de prueba en QMenut",
-          "trial-ended": "Tu prueba de QMenut ha terminado",
-          "plan-ending": "Tu plan de QMenut vence en 5 días",
-          "plan-ended": "Tu plan de QMenut ha vencido"
-        },
-        "referralAccess": {
-          "verify": "Confirma tu correo para QMenut Referidos",
-          "access": "Tu enlace de acceso a QMenut Referidos"
-        },
-        "reservations": {
-          "reservation-booked": {
-            "es": "Reserva hecha",
-            "en": "Reservation booked"
-          },
-          "reservation-reminder": {
-            "es": "Recordatorio de tu reserva",
-            "en": "Your reservation reminder"
-          },
-          "reservation-cancelled": {
-            "es": "Reserva cancelada",
-            "en": "Reservation cancelled"
-          }
-        }
-      }
-    },
     "roncalphoto": {
       "branding": {
         "name": "RoncalPhoto",
