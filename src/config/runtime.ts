@@ -4,30 +4,7 @@ import emailPolicy from "@/config/email-policy.json";
 
 import type { Bindings } from "@/config/types";
 
-const templateNameSchema = z.enum([
-  "analytics-digest",
-  "contact-form",
-  "otp",
-  "quote-request",
-  "user-invite",
-  "reservation-booked",
-  "reservation-reminder",
-  "reservation-cancelled",
-  "referral-access",
-  "trial-notice",
-  "club-pass",
-  "trial-welcome",
-  "signup-alert",
-  "onboarding-invite",
-  "onboarding-submitted",
-]);
-
-const reservationSubjectsSchema = z.partialRecord(
-  z.enum(["reservation-booked", "reservation-reminder", "reservation-cancelled"]),
-  z
-    .object({ en: z.string().trim().min(1).max(200), es: z.string().trim().min(1).max(200) })
-    .strict(),
-);
+const templateNameSchema = z.enum(["contact-form", "otp", "quote-request"]);
 
 const senderProfileSchema = z
   .object({
@@ -51,29 +28,6 @@ const productSchema = z
         otp: z.string().trim().min(1).max(200),
         contactForm: z.string().trim().min(1).max(200),
         quoteRequest: z.string().trim().min(1).max(200).optional(),
-        analyticsDigest: z.string().trim().min(1).max(200).optional(),
-        userInvite: z.string().trim().min(1).max(200).optional(),
-        onboardingInvite: z.string().trim().min(1).max(200).optional(),
-        onboardingSubmitted: z.string().trim().min(1).max(200).optional(),
-        trialWelcome: z.string().trim().min(1).max(200).optional(),
-        signupAlert: z.string().trim().min(1).max(200).optional(),
-        trialNotice: z
-          .object({
-            "trial-ending": z.string().trim().min(1).max(200),
-            "trial-ended": z.string().trim().min(1).max(200),
-            "plan-ending": z.string().trim().min(1).max(200),
-            "plan-ended": z.string().trim().min(1).max(200),
-          })
-          .strict()
-          .optional(),
-        reservations: reservationSubjectsSchema.optional(),
-        referralAccess: z
-          .object({
-            verify: z.string().trim().min(1).max(200),
-            access: z.string().trim().min(1).max(200),
-          })
-          .strict()
-          .optional(),
       })
       .strict(),
     contactRecipient: z.email().trim().optional(),
@@ -81,18 +35,6 @@ const productSchema = z
   })
   .strict()
   .superRefine((product, context) => {
-    for (const template of reservationSubjectsSchema.keyType.options) {
-      if (
-        product.allowedTemplates.includes(template) &&
-        !product.subjects.reservations?.[template]
-      ) {
-        context.addIssue({
-          code: "custom",
-          message: `Subject is required when ${template} is enabled`,
-          path: ["subjects", "reservations", template],
-        });
-      }
-    }
     if (
       product.allowedTemplates.includes("contact-form") &&
       product.contactRecipient === undefined
@@ -122,65 +64,6 @@ const productSchema = z
         code: "custom",
         message: "subjects.quoteRequest is required when quote-request is enabled",
         path: ["subjects", "quoteRequest"],
-      });
-    }
-    if (
-      product.allowedTemplates.includes("analytics-digest") &&
-      product.subjects.analyticsDigest === undefined
-    ) {
-      context.addIssue({
-        code: "custom",
-        message: "subjects.analyticsDigest is required when analytics-digest is enabled",
-        path: ["subjects", "analyticsDigest"],
-      });
-    }
-    if (
-      product.allowedTemplates.includes("referral-access") &&
-      product.subjects.referralAccess === undefined
-    ) {
-      context.addIssue({
-        code: "custom",
-        message: "subjects.referralAccess is required when referral-access is enabled",
-        path: ["subjects", "referralAccess"],
-      });
-    }
-    for (const [template, key] of [
-      ["onboarding-invite", "onboardingInvite"],
-      ["onboarding-submitted", "onboardingSubmitted"],
-      ["signup-alert", "signupAlert"],
-    ] as const) {
-      if (product.allowedTemplates.includes(template) && !product.subjects[key])
-        context.addIssue({
-          code: "custom",
-          message: `Subject is required when ${template} is enabled`,
-          path: ["subjects", key],
-        });
-    }
-    if (product.allowedTemplates.includes("trial-welcome") && !product.subjects.trialWelcome) {
-      context.addIssue({
-        code: "custom",
-        message: "subjects.trialWelcome is required when trial-welcome is enabled",
-        path: ["subjects", "trialWelcome"],
-      });
-    }
-    if (
-      product.allowedTemplates.includes("trial-notice") &&
-      product.subjects.trialNotice === undefined
-    ) {
-      context.addIssue({
-        code: "custom",
-        message: "subjects.trialNotice is required when trial-notice is enabled",
-        path: ["subjects", "trialNotice"],
-      });
-    }
-    if (
-      product.allowedTemplates.includes("user-invite") &&
-      product.subjects.userInvite === undefined
-    ) {
-      context.addIssue({
-        code: "custom",
-        message: "subjects.userInvite is required when user-invite is enabled",
-        path: ["subjects", "userInvite"],
       });
     }
   });
